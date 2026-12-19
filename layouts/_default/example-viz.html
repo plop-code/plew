@@ -1012,6 +1012,165 @@
             box-shadow: 0 0 0 2px #fff, 0 0 0 4px #888;
         }
         /* --- FEATURE: record-compare (end) --- */
+
+        /* --- FEATURE: row-comments (start) --- */
+        .data-point.has-comment {
+            box-shadow: 0 0 0 2px rgba(155, 89, 182, 0.95);
+        }
+        .data-point.has-comment:hover {
+            box-shadow: 0 0 0 2px rgba(155, 89, 182, 0.95), 0 0 0 3px rgba(255,255,255,0.35);
+        }
+        .data-point.has-comment.selected {
+            box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(155, 89, 182, 0.85);
+        }
+        .data-point.has-comment::after {
+            content: '';
+            position: absolute;
+            right: -1px;
+            top: -1px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #9b59b6;
+            border: 1px solid #0f1419;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .record-comment-block {
+            margin-top: 14px;
+            padding: 12px;
+            background: #1a1f26;
+            border: 1px solid #2d3640;
+            border-radius: 8px;
+            font-size: 0.75rem;
+        }
+        .record-comment-block h4 {
+            margin: 0 0 8px 0;
+            font-size: 0.72rem;
+            color: #9b59b6;
+            font-weight: 600;
+        }
+        .record-comment-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .record-comment-presets button {
+            font-size: 0.65rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid #3d4650;
+            background: #232a33;
+            color: #ccc;
+            cursor: pointer;
+        }
+        .record-comment-presets button:hover {
+            border-color: #9b59b6;
+            color: #e8e8e8;
+        }
+        .record-comment-textarea {
+            width: 100%;
+            min-height: 72px;
+            box-sizing: border-box;
+            margin: 6px 0;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #2d3640;
+            background: #0f1419;
+            color: #e8e8e8;
+            font-family: inherit;
+            font-size: 0.75rem;
+            resize: vertical;
+        }
+        .record-comment-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .record-comment-actions .btn-small {
+            font-size: 0.68rem;
+        }
+        .comment-presets-textarea {
+            width: 100%;
+            min-height: 52px;
+            box-sizing: border-box;
+            margin-top: 6px;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #2d3640;
+            background: #0f1419;
+            color: #e8e8e8;
+            font-family: inherit;
+            font-size: 0.68rem;
+            resize: vertical;
+        }
+        .comment-tag-filter-wrap {
+            margin-top: 8px;
+            display: none;
+        }
+        .viz-toolbar .comment-tag-filter-wrap {
+            margin-top: 0;
+            flex: 1 1 200px;
+            min-width: 160px;
+            max-width: 340px;
+        }
+        .comment-tag-filter-row-ui {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .comment-tag-filter-label {
+            flex: 0 0 auto;
+            font-size: 0.65rem;
+            color: #999;
+            padding-top: 4px;
+            line-height: 1.2;
+            max-width: 72px;
+        }
+        .comment-tag-filter-list-wrap {
+            flex: 1;
+            min-width: 0;
+            max-height: 96px;
+            overflow-y: auto;
+            padding: 4px 6px;
+            border-radius: 4px;
+            border: 1px solid #2d3640;
+            background: #0f1419;
+        }
+        .comment-tag-filter-cb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.62rem;
+            line-height: 1.2;
+            color: #bbb;
+            margin: 0;
+            padding: 2px 0;
+            cursor: pointer;
+        }
+        .comment-tag-filter-cb input {
+            flex-shrink: 0;
+            margin: 0;
+        }
+        .comment-tag-filter-cb.other-label {
+            color: #889;
+            font-style: italic;
+        }
+        .comment-tag-filter-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+        .comment-tag-filter-actions .section-btn {
+            font-size: 0.58rem;
+            padding: 2px 6px;
+            white-space: nowrap;
+        }
+        /* --- FEATURE: row-comments (end) --- */
         
         .data-point.shape-circle { border-radius: 50%; }
         .data-point.shape-square { border-radius: 2px; }
@@ -1597,9 +1756,25 @@
         }
         
         .value-filters-hint {
-            font-size: 0.65rem;
-            color: #666;
-            margin-bottom: 10px;
+            background: rgba(78, 205, 196, 0.1);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 0.7rem;
+            color: #4ecdc4;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .value-filters-hint > strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+        .value-filters-hint ul {
+            margin: 6px 0 0 16px;
+            padding: 0;
+        }
+        .value-filters-hint li {
+            margin: 3px 0;
         }
         
         .value-filter-dim {
@@ -1634,6 +1809,64 @@
         }
         
         .value-filter-checkboxes input { accent-color: #4ecdc4; }
+
+        /* --- FEATURE: value-order-drag (start) --- */
+        .value-order-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 0;
+            font-size: 0.75rem;
+        }
+        .value-order-handle {
+            cursor: grab;
+            color: #5a6570;
+            font-size: 0.7rem;
+            line-height: 1;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .value-order-handle:active { cursor: grabbing; }
+        .value-order-row input[type="checkbox"] { flex-shrink: 0; }
+        .value-order-row .value-order-label-text { flex: 1; min-width: 0; word-break: break-word; }
+        .value-order-row.drag-over,
+        .axis-value-header.drag-over {
+            outline: 1px dashed #4ecdc4;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .axis-value-header {
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            gap: 4px;
+            padding: 4px;
+            min-width: 0;
+        }
+        .axis-value-header .axis-order-handle {
+            cursor: grab;
+            color: #5a6570;
+            font-size: 0.65rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            opacity: 0.85;
+            user-select: none;
+        }
+        .axis-value-header .axis-order-handle:active { cursor: grabbing; }
+        .axis-value-header .axis-value-text {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            word-break: break-word;
+        }
+        /* --- FEATURE: value-order-drag (end) --- */
 
         /* --- FEATURE: viz-config-io (start) --- */
         .viz-config-notice {
@@ -1687,7 +1920,7 @@
         /* --- FEATURE: grid-toolbar (start) --- */
         .viz-toolbar {
             display: none;
-            align-items: center;
+            align-items: flex-start;
             justify-content: flex-end;
             gap: 12px;
             padding: 10px 20px;
@@ -1695,6 +1928,51 @@
             border-bottom: 1px solid #2d3640;
             flex-wrap: wrap;
         }
+
+        /* --- FEATURE: viz-presets (start) --- */
+        .viz-preset-bar {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin-right: auto;
+            flex-wrap: wrap;
+        }
+
+        .viz-preset-label {
+            font-size: 0.8rem;
+            color: #8899a6;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .viz-preset-choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .viz-preset-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #2d3640;
+            background: #232a33;
+            color: #c8d0d8;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+        }
+
+        .viz-preset-btn:hover {
+            border-color: #4ecdc4;
+            color: #e8e8e8;
+        }
+
+        .viz-preset-btn.active {
+            border-color: #4ecdc4;
+            background: rgba(78, 205, 196, 0.15);
+            color: #4ecdc4;
+        }
+        /* --- FEATURE: viz-presets (end) --- */
 
         .encoding-legend-toggle {
             display: inline-flex;
@@ -1705,6 +1983,7 @@
             cursor: pointer;
             white-space: nowrap;
             user-select: none;
+            padding-top: 3px;
         }
 
         .encoding-legend-toggle input {
@@ -2348,6 +2627,7 @@
                 <a href="{{ "examples/" | relURL }}" style="color:#4ecdc4;text-decoration:none;font-size:12px;display:inline-block;margin-bottom:10px;">← All Examples</a>
                 <h1>📊 {{ .Title }}</h1>
                 <p class="subtitle">{{ with .Description }}{{ . }}{{ else }}Drag points to reclassify • Right-click to change color/shape{{ end }}</p>
+                <p class="doc-links" style="margin:6px 0 12px;font-size:12px;color:#8899a6;">Help: <a href="{{ "guide/" | relURL }}" target="_blank" rel="noopener" style="color:#4ecdc4;text-decoration:none;">User guide</a> · <a href="{{ "design/" | relURL }}" target="_blank" rel="noopener" style="color:#4ecdc4;text-decoration:none;">Design guide</a> · <a href="{{ "code-map/" | relURL }}" target="_blank" rel="noopener" style="color:#4ecdc4;text-decoration:none;">Code map</a></p>
                 
                 <!-- Changes Indicator -->
                 <div class="changes-indicator" id="changesIndicator">
@@ -2394,7 +2674,13 @@
                         <span class="column-roles-summary" id="columnRolesSummary"></span>
                     </button>
                     <div class="column-roles-body" id="columnRolesBody">
-                        <div class="value-filters-hint">Also in the grid header: <strong>Column roles ▾</strong>. Drag to reorder record fields · 👁 toggles visibility.</div>
+                        <div class="value-filters-hint">
+                            <strong>Column roles</strong>
+                            <ul>
+                                <li>Also in the grid header: <strong>Column roles ▾</strong></li>
+                                <li>Drag to reorder record fields · 👁 toggles visibility</li>
+                            </ul>
+                        </div>
                         <ul class="column-role-list" id="columnRoleList"></ul>
                     </div>
                 </div>
@@ -2427,7 +2713,13 @@
                 <!-- --- FEATURE: viz-config-io (start) --- -->
                 <div class="section" id="vizConfigSection" style="display: none;">
                     <div class="section-title">Visualization setup</div>
-                    <div class="value-filters-hint">Export your dimension order, filters, colors/shapes, and display options as JSON. Import a saved file to restore that setup.</div>
+                    <div class="value-filters-hint">
+                        <strong>Save &amp; share setup</strong>
+                        <ul>
+                            <li>Exports dimension order, value level order, filters, colors/shapes, and display options as JSON</li>
+                            <li>Use <strong>Import setup</strong> to restore from a file</li>
+                        </ul>
+                    </div>
                     <div id="vizConfigNotice" class="viz-config-notice" style="display: none;"></div>
                     <div class="changes-actions" style="margin-top: 8px;">
                         <button class="btn btn-secondary btn-small" onclick="downloadVisualizationConfig()">📤 Export setup</button>
@@ -2439,9 +2731,34 @@
                 
                 <div class="section" id="valueFiltersSection" style="display: none;">
                     <div class="section-title">Filter values</div>
-                    <div class="value-filters-hint">Choose which values to show per dimension. Default: all visible.</div>
+                    <div class="value-filters-hint">
+                        <strong>Filter &amp; order levels</strong>
+                        <ul>
+                            <li>Checkboxes choose which values are visible (default: all)</li>
+                            <li>Drag <strong>⋮⋮</strong> next to a value to reorder levels</li>
+                            <li>Same reordering on <strong>grid</strong> and <strong>panel</strong> axis headers (⋮)</li>
+                            <li>Custom order is included in <strong>Export setup</strong></li>
+                        </ul>
+                    </div>
                     <div id="valueFiltersList"></div>
                 </div>
+
+                <!-- --- FEATURE: row-comments (start) --- -->
+                <div class="section" id="commentsSection" style="display: none;">
+                    <div class="section-title">Comments</div>
+                    <div class="value-filters-hint">
+                        <strong>Row notes (<code>desc::comment</code>)</strong>
+                        <ul>
+                            <li>The column is added to your data if missing; included in <strong>Download CSV</strong></li>
+                            <li>Open a record to edit · purple ring + dot = has a comment · notes save as you type</li>
+                            <li>Optional: define your own tag list below (one per line) — buttons insert <code>Tag:</code> in the record editor; use <strong>Show only rows with comments</strong> and <strong>Tags to show</strong> in the bar above the grid</li>
+                        </ul>
+                    </div>
+                    <div style="font-size:0.68rem;color:#888;margin-bottom:4px;">Your tags (one per line, optional)</div>
+                    <textarea class="comment-presets-textarea" id="commentPresetsInput" rows="4" placeholder="Add labels you want as quick-insert buttons…" onchange="applyCommentPresetsFromInput()"></textarea>
+                    <button type="button" class="btn btn-secondary btn-small" style="margin-top:6px;" onclick="applyCommentPresetsFromInput()">Update tag buttons</button>
+                </div>
+                <!-- --- FEATURE: row-comments (end) --- -->
                 
                 <div class="section" id="legendSection" style="display: none;">
                     <div class="section-title">Color Legend</div>
@@ -2487,7 +2804,7 @@
                             </select>
                         </div>
                         <div class="dummy-info-text">
-                            Anchor points preserve dimension values when all real data leaves a category. They are appended to exported CSVs with alphabetical IDs and auto-detected on re-upload.
+                            Anchor points preserve dimension values when all real data leaves a category. They are added to the end of exported CSVs with the IDs <code>__anchor__a</code>, <code>__anchor__b</code>, … (normally in the first column), and recognised by those IDs when the file is loaded again.
                         </div>
                     </div>
                 </div>
@@ -2586,6 +2903,24 @@
 
             <!-- --- FEATURE: grid-toolbar (start) --- -->
             <div class="viz-toolbar" id="vizToolbar">
+                <div class="viz-preset-bar" id="vizPresetBar">
+                    <span class="viz-preset-label">Views:</span>
+                    <div class="viz-preset-choices" id="vizPresetChoices"></div>
+                </div>
+                <label class="encoding-legend-toggle" title="Hide rows without a note in desc::comment (tag filters to the right apply when tags are defined)">
+                    <input type="checkbox" id="commentsOnlyToggle" onchange="toggleCommentsOnly()">
+                    Show only rows with comments
+                </label>
+                <div class="comment-tag-filter-wrap" id="commentTagFilterWrap">
+                    <div class="comment-tag-filter-row-ui">
+                        <span class="comment-tag-filter-label">Tags to show</span>
+                        <div class="comment-tag-filter-list-wrap" id="commentTagFilterList"></div>
+                        <div class="comment-tag-filter-actions">
+                            <button type="button" class="section-btn" onclick="setAllCommentTagFilters(true)">All</button>
+                            <button type="button" class="section-btn" onclick="setAllCommentTagFilters(false)">None</button>
+                        </div>
+                    </div>
+                </div>
                 <label class="encoding-legend-toggle" title="Show color and shape keys above the grid">
                     <input type="checkbox" id="showEncodingLegendToggle" onchange="toggleEncodingLegend(this.checked)">
                     Show color & shape
@@ -2647,8 +2982,8 @@
             <div class="modal-header">
                 <h3 id="modalTitle">Record Details</h3>
                 <div style="display:flex;align-items:center;gap:6px;">
-                    <button class="modal-snap-btn" onclick="snapshotModal('full')" title="Capture full modal as one stacked image">📷 Stacked</button>
-                    <button class="modal-snap-btn" onclick="snapshotModal('horizontal')" title="Capture fields and media side by side">📷 Side-by-side</button>
+                    <button class="modal-snap-btn" onclick="snapshotModal('full')" title="Capture full modal as one stacked image. Images hosted on another site are fetched through the image proxy wsrv.nl when you press this.">📷 Stacked</button>
+                    <button class="modal-snap-btn" onclick="snapshotModal('horizontal')" title="Capture fields and media side by side. Images hosted on another site are fetched through the image proxy wsrv.nl when you press this.">📷 Side-by-side</button>
                     <button class="modal-snap-btn modal-snap-theme" id="modalSnapThemeBtn" type="button" onclick="toggleModalSnapTheme()" title="Dark snapshot (click for light)">🌙</button>
                     <button class="modal-close" onclick="closeModal()">×</button>
                 </div>
@@ -2702,6 +3037,11 @@
     <script>
         const DATASET_URL = "{{ .Params.dataset_url | relURL | safeJS }}";
         const CONFIG_URL = {{ if .Params.config_url }}"{{ .Params.config_url | relURL | safeJS }}"{{ else }}null{{ end }};
+        {{ $vizPresets := slice }}
+        {{ range .Params.viz_presets }}
+        {{ $vizPresets = $vizPresets | append (dict "label" .label "url" (.url | relURL) "default" (default false .default)) }}
+        {{ end }}
+        const PAGE_VIZ_PRESETS = {{ $vizPresets | jsonify | safeJS }};
         const SITE_BASE = "{{ (printf "%s/" (strings.TrimSuffix "/" (site.BaseURL | absURL | printf "%s" | urls.Parse).Path)) | safeJS }}";
         // ============================================================
         // CONFIGURATION
@@ -2800,18 +3140,114 @@
         function dimKey(dim) {
             return dim.key != null ? dim.key : dim.name;
         }
+
+        // --- FEATURE: value-order-drag (start) ---
+        function sortUniqueValuesDefault(values) {
+            return [...new Set(values)].sort();
+        }
+
+        function sortValuesCanonical(values) {
+            return [...values].sort((a, b) => String(a).localeCompare(String(b), undefined, { sensitivity: 'base' }));
+        }
+
+        function mergeOrderedWithCanon(ordered, canon) {
+            const canonSet = new Set(canon);
+            const seen = new Set();
+            const out = [];
+            (ordered || []).forEach(v => {
+                if (!canonSet.has(v) || seen.has(v)) return;
+                seen.add(v);
+                out.push(v);
+            });
+            canon.forEach(v => {
+                if (!seen.has(v)) {
+                    seen.add(v);
+                    out.push(v);
+                }
+            });
+            return out;
+        }
+
+        function syncDimensionValueOrderForDim(dim) {
+            const key = dimKey(dim);
+            const canon = sortValuesCanonical(dim.uniqueValues);
+            const prev = dimensionValueOrder[key];
+            dimensionValueOrder[key] = mergeOrderedWithCanon(prev, canon);
+        }
+
+        function syncAllDimensionValueOrders() {
+            if (!allDimensions) return;
+            Object.keys(dimensionValueOrder).forEach(k => {
+                if (!allDimensions.some(d => dimKey(d) === k)) delete dimensionValueOrder[k];
+            });
+            allDimensions.forEach(syncDimensionValueOrderForDim);
+        }
+
+        function moveValueInOrder(key, value, delta) {
+            const dim = allDimensions?.find(d => dimKey(d) === key);
+            if (!dim) return;
+            const canon = sortValuesCanonical(dim.uniqueValues);
+            let order = dimensionValueOrder[key] ? [...dimensionValueOrder[key]] : [...canon];
+            order = mergeOrderedWithCanon(order, canon);
+            const i = order.indexOf(value);
+            if (i < 0) return;
+            const j = Math.max(0, Math.min(order.length - 1, i + delta));
+            if (j === i) return;
+            const t = order[i];
+            order[i] = order[j];
+            order[j] = t;
+            dimensionValueOrder[key] = order;
+            if (currentData && encodings) updateVisualization();
+        }
+
+        function reorderValueRelative(key, value, otherValue) {
+            const dim = allDimensions?.find(d => dimKey(d) === key);
+            if (!dim) return;
+            const canon = sortValuesCanonical(dim.uniqueValues);
+            let order = dimensionValueOrder[key] ? [...dimensionValueOrder[key]] : [...canon];
+            order = mergeOrderedWithCanon(order, canon);
+            const from = order.indexOf(value);
+            const to = order.indexOf(otherValue);
+            if (from < 0 || to < 0 || from === to) return;
+            order.splice(from, 1);
+            order.splice(to, 0, value);
+            dimensionValueOrder[key] = order;
+            if (currentData && encodings) updateVisualization();
+        }
+
+        function applyImportedValueOrder(obj) {
+            if (!obj || typeof obj !== 'object') return;
+            Object.entries(obj).forEach(([key, arr]) => {
+                if (!Array.isArray(arr)) return;
+                const dim = allDimensions?.find(d => dimKey(d) === key);
+                if (!dim) return;
+                const canon = sortValuesCanonical(dim.uniqueValues);
+                dimensionValueOrder[key] = mergeOrderedWithCanon(arr, canon);
+            });
+        }
+
+        function getOrderedDimensionValues(dim) {
+            if (!dim) return [];
+            const key = dimKey(dim);
+            const canon = sortValuesCanonical(dim.uniqueValues);
+            return dimensionValueOrder[key]
+                ? mergeOrderedWithCanon(dimensionValueOrder[key], canon)
+                : canon;
+        }
+        // --- FEATURE: value-order-drag (end) ---
         
         function getVisibleValues(dim) {
             if (!dim) return [''];
+            const fullOrder = getOrderedDimensionValues(dim);
             const filter = dimensionValueFilters[dimKey(dim)];
-            if (!filter) return dim.uniqueValues;
-            return dim.uniqueValues.filter(v => filter.has(v));
+            if (!filter) return fullOrder;
+            return fullOrder.filter(v => filter.has(v));
         }
         
         function setValueFilter(key, value, visible) {
             if (!dimensionValueFilters[key]) {
                 const dim = allDimensions?.find(d => dimKey(d) === key);
-                dimensionValueFilters[key] = new Set(dim?.uniqueValues || []);
+                dimensionValueFilters[key] = new Set(dim ? getOrderedDimensionValues(dim) : []);
             }
             if (visible) {
                 dimensionValueFilters[key].add(value);
@@ -2830,16 +3266,6 @@
                 return `${total} ${plural}`;
             }
             return `${visible} of ${total} ${plural}`;
-        }
-
-        function rowPassesColorShapeFilters(row, encodings) {
-            for (const dim of [encodings.color, encodings.shape]) {
-                if (!dim) continue;
-                const key = dimKey(dim);
-                const filter = dimensionValueFilters[key];
-                if (filter && !filter.has(row[key])) return false;
-            }
-            return true;
         }
 
         function setAllValueFilters(key, visible) {
@@ -2869,9 +3295,294 @@
         }
         // --- FEATURE: filters-plus (end) ---
 
+        // --- FEATURE: row-comments (start) ---
+        const COMMENT_COLUMN_KEY = 'desc::comment';
+        const COMMENT_FILTER_OTHER = '__plew_comment_other__';
+        let commentPresetLabels = [];
+        let showCommentsOnly = false;
+        let commentVisibleTags = new Set();
+
+        let recordCommentAutosaveTimer = null;
+        const RECORD_COMMENT_AUTOSAVE_MS = 350;
+
+        function clearRecordCommentAutosaveTimer() {
+            if (recordCommentAutosaveTimer != null) {
+                clearTimeout(recordCommentAutosaveTimer);
+                recordCommentAutosaveTimer = null;
+            }
+        }
+
+        function flushPendingRecordCommentSave() {
+            clearRecordCommentAutosaveTimer();
+            const ta = document.getElementById('recordCommentTextarea');
+            if (!ta || !ta.isConnected) return;
+            const idxRaw = ta.dataset.commentRowIndex;
+            if (idxRaw === undefined || idxRaw === '') return;
+            const idx = Number(idxRaw);
+            if (Number.isNaN(idx) || !currentData?.[idx]) return;
+            saveRecordCommentFromValues(idx, ta.value);
+        }
+
+        function scheduleRecordCommentAutosave(rowIndex, ta) {
+            clearRecordCommentAutosaveTimer();
+            recordCommentAutosaveTimer = setTimeout(() => {
+                recordCommentAutosaveTimer = null;
+                if (!ta.isConnected || !currentData[rowIndex]) return;
+                saveRecordCommentFromValues(rowIndex, ta.value);
+            }, RECORD_COMMENT_AUTOSAVE_MS);
+        }
+
+        function saveRecordCommentFromValues(rowIndex, rawText) {
+            if (!currentData[rowIndex]) return;
+            ensureCommentColumn();
+            const newVal = String(rawText ?? '').trim();
+            const oldVal = String(currentData[rowIndex][COMMENT_COLUMN_KEY] ?? '').trim();
+            if (newVal === oldVal) return;
+
+            currentData[rowIndex][COMMENT_COLUMN_KEY] = newVal;
+            modifiedRows.add(rowIndex);
+            pushUndoAction({
+                type: 'comment-edit',
+                changes: [{ rowIndex, field: COMMENT_COLUMN_KEY, oldValue: oldVal, newValue: newVal }]
+            });
+            logChange(rowIndex, COMMENT_COLUMN_KEY, oldVal, newVal);
+            updateChangesIndicator();
+            updateVisualization();
+        }
+
+        function ensureCommentColumn() {
+            if (!csvHeaders) return;
+            if (csvHeaders.includes(COMMENT_COLUMN_KEY)) return;
+            csvHeaders.push(COMMENT_COLUMN_KEY);
+            [currentData, originalData, dummyRows].filter(Boolean).forEach(arr => {
+                arr.forEach(row => {
+                    if (row && row[COMMENT_COLUMN_KEY] === undefined) row[COMMENT_COLUMN_KEY] = '';
+                });
+            });
+        }
+
+        function getCommentCellValue(row) {
+            return String(row[COMMENT_COLUMN_KEY] ?? '').trim();
+        }
+
+        function rowHasComment(row) {
+            return getCommentCellValue(row).length > 0;
+        }
+
+        function commentTextMentionedPresetLabels(text) {
+            const t = String(text || '');
+            const found = [];
+            for (const label of commentPresetLabels) {
+                if (!label) continue;
+                const needle = `${label}:`;
+                if (t.includes(needle)) found.push(label);
+            }
+            return found;
+        }
+
+        function rowPassesCommentFilter(row) {
+            if (!showCommentsOnly) return true;
+            if (!rowHasComment(row)) return false;
+            if (commentPresetLabels.length === 0) return true;
+            if (commentVisibleTags.size === 0) return false;
+            const text = getCommentCellValue(row);
+            const mentioned = commentTextMentionedPresetLabels(text);
+            if (mentioned.length === 0) {
+                return commentVisibleTags.has(COMMENT_FILTER_OTHER);
+            }
+            return mentioned.some(l => commentVisibleTags.has(l));
+        }
+
+        function syncCommentPresetsTextarea() {
+            const el = document.getElementById('commentPresetsInput');
+            if (el) el.value = commentPresetLabels.join('\n');
+        }
+
+        function applyCommentPresetsFromInput() {
+            const el = document.getElementById('commentPresetsInput');
+            if (!el) return;
+            const prevLabels = [...commentPresetLabels];
+            commentPresetLabels = el.value.split('\n').map(s => s.trim()).filter(Boolean);
+            if (commentPresetLabels.length === 0) {
+                commentVisibleTags = new Set();
+            } else if (prevLabels.length === 0) {
+                commentVisibleTags = new Set([...commentPresetLabels, COMMENT_FILTER_OTHER]);
+            } else {
+                const next = new Set();
+                for (const l of commentPresetLabels) {
+                    if (!prevLabels.includes(l)) next.add(l);
+                    else if (commentVisibleTags.has(l)) next.add(l);
+                }
+                if (commentVisibleTags.has(COMMENT_FILTER_OTHER)) next.add(COMMENT_FILTER_OTHER);
+                commentVisibleTags = next;
+                if (commentVisibleTags.size === 0) {
+                    commentVisibleTags = new Set([...commentPresetLabels, COMMENT_FILTER_OTHER]);
+                }
+            }
+            renderCommentTagFilters();
+            refreshRecordCommentBlock();
+            updateVisualization();
+        }
+
+        function setAllCommentTagFilters(visible) {
+            if (commentPresetLabels.length === 0) return;
+            if (visible) {
+                commentVisibleTags = new Set([...commentPresetLabels, COMMENT_FILTER_OTHER]);
+            } else {
+                commentVisibleTags = new Set();
+            }
+            renderCommentTagFilters();
+            updateVisualization();
+        }
+
+        function onCommentTagFilterCheckboxChange(label, checked) {
+            if (checked) commentVisibleTags.add(label);
+            else commentVisibleTags.delete(label);
+            updateVisualization();
+        }
+
+        function renderCommentTagFilters() {
+            const wrap = document.getElementById('commentTagFilterWrap');
+            const list = document.getElementById('commentTagFilterList');
+            if (!wrap || !list) return;
+            if (commentPresetLabels.length === 0 || !showCommentsOnly) {
+                wrap.style.display = 'none';
+                list.replaceChildren();
+                return;
+            }
+            wrap.style.display = 'block';
+            list.replaceChildren();
+            commentPresetLabels.forEach(label => {
+                const row = document.createElement('label');
+                row.className = 'comment-tag-filter-cb';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = commentVisibleTags.has(label);
+                cb.addEventListener('change', () => onCommentTagFilterCheckboxChange(label, cb.checked));
+                const span = document.createElement('span');
+                span.textContent = label;
+                row.append(cb, span);
+                list.appendChild(row);
+            });
+            const otherRow = document.createElement('label');
+            otherRow.className = 'comment-tag-filter-cb other-label';
+            const ocb = document.createElement('input');
+            ocb.type = 'checkbox';
+            ocb.checked = commentVisibleTags.has(COMMENT_FILTER_OTHER);
+            ocb.addEventListener('change', () => onCommentTagFilterCheckboxChange(COMMENT_FILTER_OTHER, ocb.checked));
+            const ospan = document.createElement('span');
+            ospan.textContent = 'Other (no tag prefix)';
+            otherRow.append(ocb, ospan);
+            list.appendChild(otherRow);
+        }
+
+        function toggleCommentsOnly() {
+            const el = document.getElementById('commentsOnlyToggle');
+            showCommentsOnly = !!(el && el.checked);
+            if (showCommentsOnly && commentPresetLabels.length > 0 && commentVisibleTags.size === 0) {
+                commentVisibleTags = new Set([...commentPresetLabels, COMMENT_FILTER_OTHER]);
+            }
+            renderCommentTagFilters();
+            updateVisualization();
+        }
+
+        function refreshRecordCommentBlock() {
+            const overlay = document.getElementById('modalOverlay');
+            if (overlay?.classList.contains('active') && compareSlots.b == null && compareSlots.a != null) {
+                renderCompareModal();
+            }
+        }
+
+        function appendRecordCommentEditor(modalBody) {
+            if (!modalBody || compareSlots.b != null) return;
+            const idx = compareSlots.a;
+            if (idx == null || !currentData?.[idx]) return;
+            ensureCommentColumn();
+            const row = currentData[idx];
+            const cur = String(row[COMMENT_COLUMN_KEY] ?? '');
+
+            const block = document.createElement('div');
+            block.className = 'record-comment-block';
+            block.id = 'recordCommentBlock';
+
+            const h = document.createElement('h4');
+            h.append('Comment (');
+            const code = document.createElement('code');
+            code.style.fontSize = '0.68rem';
+            code.textContent = COMMENT_COLUMN_KEY;
+            h.appendChild(code);
+            h.append(')');
+
+            const presets = document.createElement('div');
+            presets.className = 'record-comment-presets';
+            commentPresetLabels.forEach(label => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = label;
+                b.addEventListener('click', () => {
+                    const ta = document.getElementById('recordCommentTextarea');
+                    if (!ta) return;
+                    const prefix = `${label}: `;
+                    const v = ta.value.trim();
+                    if (!v) ta.value = prefix;
+                    else if (!v.includes(prefix.trim())) ta.value = `${v} ${prefix}`.trim();
+                    ta.focus();
+                    scheduleRecordCommentAutosave(idx, ta);
+                });
+                presets.appendChild(b);
+            });
+
+            const ta = document.createElement('textarea');
+            ta.className = 'record-comment-textarea';
+            ta.id = 'recordCommentTextarea';
+            ta.dataset.commentRowIndex = String(idx);
+            ta.value = cur;
+            ta.addEventListener('input', () => scheduleRecordCommentAutosave(idx, ta));
+            ta.addEventListener('blur', () => {
+                clearRecordCommentAutosaveTimer();
+                saveRecordCommentFromValues(idx, ta.value);
+            });
+
+            const actions = document.createElement('div');
+            actions.className = 'record-comment-actions';
+            const clearBtn = document.createElement('button');
+            clearBtn.type = 'button';
+            clearBtn.className = 'btn btn-secondary btn-small';
+            clearBtn.textContent = 'Clear';
+            clearBtn.addEventListener('click', () => {
+                const textarea = document.getElementById('recordCommentTextarea');
+                if (textarea) textarea.value = '';
+                clearRecordCommentAutosaveTimer();
+                saveRecordCommentFromValues(idx, '');
+            });
+            actions.append(clearBtn);
+
+            block.append(h, presets, ta, actions);
+            modalBody.appendChild(block);
+        }
+
+        function saveRecordComment(rowIndex) {
+            const ta = document.getElementById('recordCommentTextarea');
+            if (!ta || !currentData[rowIndex]) return;
+            clearRecordCommentAutosaveTimer();
+            saveRecordCommentFromValues(rowIndex, ta.value);
+        }
+        // --- FEATURE: row-comments (end) ---
+
+        function rowPassesColorShapeFilters(row, encodings) {
+            if (!rowPassesCommentFilter(row)) return false;
+            for (const dim of [encodings.color, encodings.shape]) {
+                if (!dim) continue;
+                const key = dimKey(dim);
+                const filter = dimensionValueFilters[key];
+                if (filter && !filter.has(row[key])) return false;
+            }
+            return true;
+        }
+
         // --- FEATURE: viz-config-io (start) ---
         const VIZ_CONFIG_KIND = 'plew-visualization-config';
-        const VIZ_CONFIG_VERSION = 2;
+        const VIZ_CONFIG_VERSION = 5;
 
         function datasetIdFromFilename(filename) {
             const path = String(filename || 'dataset');
@@ -2879,9 +3590,14 @@
         }
 
         function buildVisualizationConfig() {
+            syncAllDimensionValueOrders();
             const valueFilters = {};
             Object.entries(dimensionValueFilters).forEach(([key, visibleSet]) => {
                 valueFilters[key] = [...visibleSet];
+            });
+            const valueOrder = {};
+            Object.keys(dimensionValueOrder).forEach(k => {
+                if (dimensionValueOrder[k]?.length) valueOrder[k] = [...dimensionValueOrder[k]];
             });
             return {
                 version: VIZ_CONFIG_VERSION,
@@ -2897,6 +3613,7 @@
                     encodings: { ...dimensionEncodings }
                 },
                 valueFilters,
+                valueOrder,
                 styling: {
                     customColors: { ...customColorMap },
                     customShapes: { ...customShapeMap }
@@ -2918,6 +3635,13 @@
                 columns: {
                     visibility: { ...columnVisibility },
                     recordOrder: [...columnRecordOrder]
+                },
+                comments: {
+                    showCommentsOnly: !!showCommentsOnly,
+                    presetLabels: [...commentPresetLabels],
+                    visibleTags: [...commentVisibleTags].map(k =>
+                        k === COMMENT_FILTER_OTHER ? 'other' : k
+                    )
                 }
             };
         }
@@ -2974,6 +3698,8 @@
                 }
             });
 
+            applyImportedValueOrder(config.valueOrder);
+
             customColorMap = { ...(config.styling?.customColors || {}) };
             customShapeMap = { ...(config.styling?.customShapes || {}) };
 
@@ -3019,6 +3745,38 @@
                 columnRecordOrder = config.columns.recordOrder.filter(h => getEditableColumns().includes(h));
             }
             ensureColumnRecordOrderDefaults(getEditableColumns());
+
+            if (config.comments && typeof config.comments === 'object') {
+                if (typeof config.comments.showCommentsOnly === 'boolean') {
+                    showCommentsOnly = config.comments.showCommentsOnly;
+                    const tgl = document.getElementById('commentsOnlyToggle');
+                    if (tgl) tgl.checked = showCommentsOnly;
+                }
+                if (Array.isArray(config.comments.presetLabels)) {
+                    commentPresetLabels = config.comments.presetLabels.map(s => String(s).trim()).filter(Boolean);
+                    syncCommentPresetsTextarea();
+                }
+                if (Array.isArray(config.comments.visibleTags) && commentPresetLabels.length > 0) {
+                    const labelSet = new Set(commentPresetLabels);
+                    commentVisibleTags = new Set();
+                    for (const raw of config.comments.visibleTags) {
+                        const s = String(raw).trim();
+                        if (s === 'other' || s === COMMENT_FILTER_OTHER) {
+                            commentVisibleTags.add(COMMENT_FILTER_OTHER);
+                        } else if (labelSet.has(s)) {
+                            commentVisibleTags.add(s);
+                        }
+                    }
+                    if (commentVisibleTags.size === 0) {
+                        commentVisibleTags = new Set([...commentPresetLabels, COMMENT_FILTER_OTHER]);
+                    }
+                } else if (commentPresetLabels.length > 0) {
+                    commentVisibleTags = new Set([...commentPresetLabels, COMMENT_FILTER_OTHER]);
+                } else {
+                    commentVisibleTags = new Set();
+                }
+                renderCommentTagFilters();
+            }
 
             return true;
         }
@@ -3098,6 +3856,94 @@
                     console.error('Failed to load pre-calibrated config:', err);
                 });
         }
+
+        // --- FEATURE: viz-presets (start) ---
+        let pageVizPresets = [];
+        let activeVizPresetLabel = null;
+
+        async function tryFetchVizConfig(url) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) return null;
+                const config = await response.json();
+                return config && config.kind === VIZ_CONFIG_KIND ? config : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        async function loadPageVizPresets() {
+            pageVizPresets = [];
+            for (const preset of PAGE_VIZ_PRESETS) {
+                const config = await tryFetchVizConfig(preset.url);
+                if (!config) continue;
+                pageVizPresets.push({
+                    label: preset.label,
+                    config,
+                    default: !!preset.default
+                });
+            }
+        }
+
+        function applyDefaultLayout() {
+            activeVizPresetLabel = null;
+            if (CONFIG_URL) {
+                loadPreCalibratedConfig(CONFIG_URL).then(() => renderVizPresetBar());
+                return;
+            }
+            dimensionValueFilters = {};
+            userDimensionOrder = allDimensions.map(d => d.name);
+            enabledDimensions = new Set(userDimensionOrder);
+            autoAssignEncodingsFromOrder();
+            renderDimensionList();
+            updateVisualization();
+            renderVizPresetBar();
+        }
+
+        function renderVizPresetBar() {
+            const bar = document.getElementById('vizPresetBar');
+            const choices = document.getElementById('vizPresetChoices');
+            if (!bar || !choices) return;
+
+            choices.innerHTML = '';
+            if (!pageVizPresets.length) {
+                bar.style.display = 'none';
+                return;
+            }
+
+            const defaultBtn = document.createElement('button');
+            defaultBtn.type = 'button';
+            defaultBtn.className = 'viz-preset-btn' + (!activeVizPresetLabel ? ' active' : '');
+            defaultBtn.textContent = 'Default';
+            defaultBtn.onclick = () => applyDefaultLayout();
+            choices.appendChild(defaultBtn);
+
+            pageVizPresets.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'viz-preset-btn' + (item.label === activeVizPresetLabel ? ' active' : '');
+                btn.textContent = item.label;
+                btn.onclick = () => applyVizPreset(item.label, { silent: true });
+                choices.appendChild(btn);
+            });
+            bar.style.display = 'flex';
+        }
+
+        function applyVizPreset(label, options = {}) {
+            const preset = pageVizPresets.find(item => item.label === label);
+            if (!preset) return false;
+            const applied = applyVisualizationConfig(preset.config, options);
+            if (applied) {
+                activeVizPresetLabel = preset.label;
+                renderVizPresetBar();
+            }
+            return applied;
+        }
+
+        function finalizeVizPresetLoad() {
+            renderVizPresetBar();
+        }
+        // --- FEATURE: viz-presets (end) ---
         // --- FEATURE: viz-config-io (end) ---
         
         function shouldExcludeFromTooltip(key) {
@@ -3166,10 +4012,15 @@
         }
 
         function getModalTableColumnKeys(row) {
-            return getRecordColumnOrder()
+            const keys = getRecordColumnOrder()
                 .filter(key => Object.prototype.hasOwnProperty.call(row, key)
                     && !key.startsWith('_')
                     && !shouldExcludeFromModalTable(key));
+            if (rowHasComment(row) && keys.includes(COMMENT_COLUMN_KEY) === false
+                && Object.prototype.hasOwnProperty.call(row, COMMENT_COLUMN_KEY)) {
+                keys.push(COMMENT_COLUMN_KEY);
+            }
+            return keys;
         }
 
         // --- FEATURE: record-compare (start) ---
@@ -3255,6 +4106,7 @@
         };
         let preservedDimValues = {};
         let dimensionValueFilters = {};
+        let dimensionValueOrder = {};
         let currentDatasetId = null;
 
         // For the item counts above panels/sectors
@@ -3624,6 +4476,14 @@
             };
         }
 
+        /** Remove comment-indicator styling from cloned DOM so grid PNGs match “clean” dots */
+        function stripHasCommentFromSnapshotClone(root) {
+            if (!root?.querySelectorAll) return;
+            root.querySelectorAll('.data-point.has-comment').forEach(el => {
+                el.classList.remove('has-comment');
+            });
+        }
+
         function downloadSnapshot(lightMode) {
             const el = document.getElementById('vizContainer');
             const captureEl = el.querySelector('.grid-viz-wrap') || el.querySelector('.grid-grid');
@@ -3648,6 +4508,7 @@
                         || clonedRoot.querySelector('.grid-grid')
                         || clonedRoot;
                     fixSnapshotLabels(clonedDoc, gridPart);
+                    stripHasCommentFromSnapshotClone(gridPart);
                 }
             }).then(canvas => {
                 cleanup();
@@ -3899,45 +4760,142 @@
             return label;
         }
         
-        function isAlphaLabel(str) {
-            return typeof str === 'string' && /^[a-z]+$/.test(str.trim());
+        // Anchor rows are marked by a reserved ID:
+        // __anchor__a, __anchor__b … __anchor__z, __anchor__aa, __anchor__ab …
+        // The letters come from getAlphaLabel, which moves on to two letters
+        // (then three) by itself once 26 are used up, so there is no upper limit.
+        // The ID is written in the first column. If the first column is itself
+        // a dimension, where the ID would be taken for one of its values, it
+        // goes in another column instead (see getAnchorMarkerColumn). When a
+        // file is read, a row is an anchor if ANY of its cells holds a reserved
+        // ID. Nothing else about a row makes it an anchor.
+        const ANCHOR_ID_PREFIX = '__anchor__';
+        const ANCHOR_ID_PATTERN = /^__anchor__[a-z]+$/;
+
+        function getAnchorId(index) {
+            return ANCHOR_ID_PREFIX + getAlphaLabel(index);
         }
-        
-        function detectExistingDummies(data, headers) {
-            if (data.length === 0) return { realData: data, existingDummies: [] };
-            
+
+        function isAnchorId(value) {
+            return typeof value === 'string' && ANCHOR_ID_PATTERN.test(value.trim());
+        }
+
+        function isAnchorRow(row, headers) {
+            return headers.some(h => isAnchorId(row[h]));
+        }
+
+        // The column a new anchor's reserved ID is written to: the first column
+        // that is not a dimension, leaving the comment column as a last resort.
+        // Normally this is simply the first column.
+        function getAnchorMarkerColumn(dimensions, headers) {
+            const dimKeys = new Set(dimensions.map(dim => dimKey(dim)));
+            const free = headers.filter(h => !h.startsWith('_') && !dimKeys.has(h));
+            return free.find(h => h !== COMMENT_COLUMN_KEY) ?? free[0] ?? headers[0];
+        }
+
+        // The reverse of getAlphaLabel: 'a' -> 0, 'z' -> 25, 'aa' -> 26.
+        // Returns -1 for anything that is not lowercase letters only.
+        function alphaLabelToIndex(label) {
+            if (typeof label !== 'string' || !/^[a-z]+$/.test(label)) return -1;
+            let n = 0;
+            for (let i = 0; i < label.length; i++) {
+                n = n * 26 + (label.charCodeAt(i) - 96);
+            }
+            return n - 1;
+        }
+
+        // Files saved by earlier versions marked anchors with a bare letter
+        // (a, b, c …) and nothing else. To keep reading those files without
+        // mistaking ordinary rows for anchors, a run of rows at the END of the
+        // file is accepted as old-style anchors only if ALL of these hold:
+        //   1. their first-column values are exactly a, b, c … in that order,
+        //      starting at 'a' and with none missing;
+        //   2. at least one other row comes before them;
+        //   3. the first column is not itself a dimension (such files never
+        //      had lettered anchors);
+        //   4. they hold nothing an anchor could not hold. Anchors were
+        //      written with a value in each dimension and every other column
+        //      empty. So, outside the first column, a cell in these rows must
+        //      be empty unless its column is a dimension, or is a column that
+        //      would be one but for every earlier row having a different value
+        //      in it, and the cell repeats one of those earlier values.
+        // Returns how many rows at the end qualify (0 if none).
+        function countLegacyAnchorRows(data, headers) {
             const idKey = headers[0];
-            const existingDummies = [];
-            let splitIndex = data.length;
-            
-            // Scan from end: consecutive alpha-ID rows are dummies
-            for (let i = data.length - 1; i >= 0; i--) {
-                if (isAlphaLabel(data[i][idKey])) {
-                    splitIndex = i;
-                } else {
-                    break;
+            const idOf = row => String(row[idKey] ?? '').trim();
+
+            const count = alphaLabelToIndex(idOf(data[data.length - 1])) + 1;
+            if (count < 1 || count >= data.length) return 0;
+
+            const start = data.length - count;
+            for (let i = 0; i < count; i++) {
+                if (idOf(data[start + i]) !== getAlphaLabel(i)) return 0;
+            }
+
+            const realRows = data.slice(0, start);
+            const keysOf = rows => new Set(analyzeDimensions(headers, rows).map(dim => dimKey(dim)));
+            const dimKeys = keysOf(realRows);
+            if (dimKeys.has(idKey)) return 0;
+
+            // Listing every row twice means no column has all-different values,
+            // which leaves the columns that qualify as dimensions by name alone.
+            const dimKeysByName = keysOf(realRows.concat(realRows));
+
+            for (const h of headers) {
+                if (h === idKey || h.startsWith('_') || dimKeys.has(h)) continue;
+                const seen = dimKeysByName.has(h)
+                    ? new Set(realRows.map(row => String(row[h] ?? '').trim()))
+                    : null;
+                for (let i = start; i < data.length; i++) {
+                    const value = String(data[i][h] ?? '').trim();
+                    if (value !== '' && !(seen && seen.has(value))) return 0;
                 }
             }
-            
-            const realData = data.slice(0, splitIndex);
+
+            return count;
+        }
+
+        function detectExistingDummies(data, headers) {
+            if (data.length === 0) return { realData: data, existingDummies: [] };
+
+            const idKey = headers[0];
+
+            // Current format: any row holding a reserved anchor ID, wherever
+            // the row sits in the file and whichever column the ID is in.
+            const marked = data.filter(row => isAnchorRow(row, headers));
+            if (marked.length > 0) {
+                marked.forEach(row => { row._isDummy = true; });
+                return {
+                    realData: data.filter(row => !isAnchorRow(row, headers)),
+                    existingDummies: marked
+                };
+            }
+
+            // Old format: see countLegacyAnchorRows. Rows accepted this way are
+            // given reserved IDs, so the next export is in the current format.
+            const legacyCount = countLegacyAnchorRows(data, headers);
+            if (legacyCount === 0) return { realData: data, existingDummies: [] };
+
+            const splitIndex = data.length - legacyCount;
             const dummies = data.slice(splitIndex);
-            
-            // Mark dummies
-            dummies.forEach(row => { row._isDummy = true; });
-            
-            return { realData, existingDummies: dummies };
+            dummies.forEach((row, i) => {
+                row._isDummy = true;
+                row[idKey] = getAnchorId(i);
+            });
+
+            return { realData: data.slice(0, splitIndex), existingDummies: dummies };
         }
         
         function generateDummyRows(dimensions, headers) {
             if (dimensions.length === 0) return [];
             
             const maxCard = Math.max(...dimensions.map(d => d.cardinality));
-            const idKey = headers[0];
+            const markerKey = getAnchorMarkerColumn(dimensions, headers);
             const dummies = [];
             
             for (let i = 0; i < maxCard; i++) {
                 const row = { _isDummy: true };
-                row[idKey] = getAlphaLabel(i);
+                row[markerKey] = getAnchorId(i);
                 
                 // Cycle through each dimension's unique values
                 dimensions.forEach(dim => {
@@ -4035,7 +4993,8 @@
                     }
                 });
                 
-                const mergedValues = [...realValues].sort();
+                const canon = sortValuesCanonical([...realValues]);
+                const mergedValues = mergeOrderedWithCanon(dimensionValueOrder[dimKey(dim)], canon);
                 return {
                     name: dim.name,
                     key: dim.key,
@@ -4244,15 +5203,17 @@
         function getColorForValue(encodings, value) {
             if (customColorMap[value]) return customColorMap[value];
             if (!encodings.color) return COLORS[0];
-            const idx = encodings.color.uniqueValues.indexOf(value);
-            return COLORS[idx % COLORS.length];
+            const vals = getOrderedDimensionValues(encodings.color);
+            const idx = vals.indexOf(value);
+            return COLORS[(idx >= 0 ? idx : 0) % COLORS.length];
         }
         
         function getShapeForValue(encodings, value) {
             if (customShapeMap[value]) return customShapeMap[value];
             if (!encodings.shape) return 'circle';
-            const idx = encodings.shape.uniqueValues.indexOf(value);
-            return SHAPES[idx % SHAPES.length];
+            const vals = getOrderedDimensionValues(encodings.shape);
+            const idx = vals.indexOf(value);
+            return SHAPES[(idx >= 0 ? idx : 0) % SHAPES.length];
         }
         
         function closeShapeSelectorPopup() {
@@ -4287,7 +5248,7 @@
             
             const dims = validHeaders.map(header => {
                 const values = data.map(row => row[header]);
-                const uniqueValues = [...new Set(values)].sort();
+                const uniqueValues = sortUniqueValuesDefault(values);
                 return {
                     name: getDisplayName(header),
                     key: header,
@@ -4358,6 +5319,10 @@
                 dimensionValueFilters[newKey] = dimensionValueFilters[oldKey];
                 delete dimensionValueFilters[oldKey];
             }
+            if (Object.prototype.hasOwnProperty.call(dimensionValueOrder, oldKey)) {
+                dimensionValueOrder[newKey] = dimensionValueOrder[oldKey];
+                delete dimensionValueOrder[oldKey];
+            }
             if (Object.prototype.hasOwnProperty.call(columnVisibility, oldKey)) {
                 columnVisibility[newKey] = columnVisibility[oldKey];
                 delete columnVisibility[oldKey];
@@ -4367,6 +5332,11 @@
         }
 
         function rebuildDimensionsAfterColumnRoleChange() {
+            // The comment column may just have been given another role. Put an
+            // empty one back, so there is always at least one column that is
+            // not a dimension for anchors to carry their ID in.
+            ensureCommentColumn();
+
             const prevEncodings = { ...dimensionEncodings };
             const prevOrder = [...userDimensionOrder];
             const prevEnabled = new Set(enabledDimensions);
@@ -4383,6 +5353,8 @@
             }
 
             allDimensions = nextDimensions;
+
+            syncAllDimensionValueOrders();
 
             preservedDimValues = {};
             allDimensions.forEach(dim => {
@@ -4650,6 +5622,9 @@
         // --- FEATURE: grid-toolbar (end) ---
         
         function updateVisualization() {
+            const commentsSec = document.getElementById('commentsSection');
+            if (commentsSec) commentsSec.style.display = currentData ? 'block' : 'none';
+
             encodings = buildEncodings();
             
             updateDimensionListEncodings();
@@ -4662,8 +5637,7 @@
             const hasLayout = encodings.gridX || encodings.gridY || encodings.color
                 || encodings.panelX || encodings.panelY || encodings.shape;
             const toolbar = document.getElementById('vizToolbar');
-            const hasColorOrShape = encodings.color || encodings.shape;
-            if (toolbar) toolbar.style.display = hasColorOrShape ? 'flex' : 'none';
+            if (toolbar) toolbar.style.display = currentData ? 'flex' : 'none';
             syncEncodingLegendToggle();
 
             if (currentData && hasLayout) {
@@ -4678,6 +5652,13 @@
                         </div>
                     </div>
                 `;
+                // Nothing is drawn, so the header line must not keep the
+                // counts of the previous picture.
+                if (currentData) {
+                    document.getElementById('vizStats').textContent =
+                        `0 of ${currentData.length} records shown • ${modifiedRows.size} modified` +
+                        (dummyRows.length > 0 ? ` • ${dummyRows.length} anchors` : '');
+                }
             }
             
             updateFloatingLegend(encodings);
@@ -4729,6 +5710,109 @@
             renderDimensionList();
             updateVisualization();
         }
+
+        // --- FEATURE: value-order-drag (start) ---
+        let draggedDimValueKey = null;
+        let draggedDimValue = null;
+
+        function dimensionValueDragPayload(key, value) {
+            return JSON.stringify({ t: 'dimval', key, value: String(value) });
+        }
+
+        function handleDimValueDragStart(e, key, value) {
+            draggedDimValueKey = key;
+            draggedDimValue = value;
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', dimensionValueDragPayload(key, value));
+            const row = e.target.closest('.value-order-row');
+            if (row) row.classList.add('dragging');
+        }
+
+        function handleDimValueDragEnd(e) {
+            const row = e.target.closest('.value-order-row');
+            if (row) row.classList.remove('dragging');
+            document.querySelectorAll('.value-order-row.drag-over').forEach(el => el.classList.remove('drag-over'));
+            document.querySelectorAll('.axis-value-header.drag-over').forEach(el => el.classList.remove('drag-over'));
+            draggedDimValueKey = null;
+            draggedDimValue = null;
+        }
+
+        function handleDimValueRowDragOver(e) {
+            if (draggedDimValueKey == null && draggedRowIndex == null) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        }
+
+        function handleDimValueRowDragEnter(e) {
+            if (draggedDimValueKey == null) return;
+            e.target.closest('.value-order-row')?.classList.add('drag-over');
+        }
+
+        function handleDimValueRowDragLeave(e) {
+            const row = e.target.closest('.value-order-row');
+            if (row && !row.contains(e.relatedTarget)) row.classList.remove('drag-over');
+        }
+
+        function handleDimValueRowDrop(e, key, targetVal) {
+            e.preventDefault();
+            e.stopPropagation();
+            const row = e.target.closest('.value-order-row');
+            if (row) row.classList.remove('drag-over');
+            let fromKey = draggedDimValueKey;
+            let fromVal = draggedDimValue;
+            if (fromKey == null) {
+                try {
+                    const raw = e.dataTransfer.getData('text/plain');
+                    const p = JSON.parse(raw);
+                    if (p && p.t === 'dimval') {
+                        fromKey = p.key;
+                        fromVal = p.value;
+                    }
+                } catch (_) { /* ignore */ }
+            }
+            if (!fromKey || fromVal === undefined || fromVal === null) return;
+            if (fromKey !== key || String(fromVal) === String(targetVal)) return;
+            reorderValueRelative(key, fromVal, targetVal);
+        }
+
+        function handleAxisValueHeaderDragOver(e) {
+            if (draggedDimValueKey == null && draggedRowIndex == null) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        }
+
+        function handleAxisValueHeaderDragEnter(e) {
+            if (draggedDimValueKey == null) return;
+            e.target.closest('.axis-value-header')?.classList.add('drag-over');
+        }
+
+        function handleAxisValueHeaderDragLeave(e) {
+            const h = e.target.closest('.axis-value-header');
+            if (h && !h.contains(e.relatedTarget)) h.classList.remove('drag-over');
+        }
+
+        function handleAxisValueHeaderDrop(e, key, targetVal) {
+            e.preventDefault();
+            e.stopPropagation();
+            const h = e.target.closest('.axis-value-header');
+            if (h) h.classList.remove('drag-over');
+            let fromKey = draggedDimValueKey;
+            let fromVal = draggedDimValue;
+            if (fromKey == null) {
+                try {
+                    const raw = e.dataTransfer.getData('text/plain');
+                    const p = JSON.parse(raw);
+                    if (p && p.t === 'dimval') {
+                        fromKey = p.key;
+                        fromVal = p.value;
+                    }
+                } catch (_) { /* ignore */ }
+            }
+            if (!fromKey || fromVal === undefined || fromVal === null) return;
+            if (fromKey !== key || String(fromVal) === String(targetVal)) return;
+            reorderValueRelative(key, fromVal, targetVal);
+        }
+        // --- FEATURE: value-order-drag (end) ---
         
         // ============================================================
         // DATA POINT DRAG AND DROP
@@ -4857,7 +5941,7 @@
                 colorGrid.style.display = '';
                 colorLabel.style.display = '';
                 
-                encodings.color.uniqueValues.forEach((value, idx) => {
+                getOrderedDimensionValues(encodings.color).forEach((value, idx) => {
                     const option = document.createElement('div');
                     option.className = `color-option ${value === currentColorValue ? 'selected' : ''}`;
                     option.style.backgroundColor = getColorForValue(encodings, value);
@@ -4881,7 +5965,7 @@
                 shapeSection.style.display = '';
                 shapeGrid.innerHTML = '';
                 
-                encodings.shape.uniqueValues.forEach((value, idx) => {
+                getOrderedDimensionValues(encodings.shape).forEach((value, idx) => {
                     const shape = getShapeForValue(encodings, value);
                     const option = document.createElement('div');
                     option.className = `shape-option ${value === currentShapeValue ? 'selected' : ''}`;
@@ -5103,16 +6187,30 @@
                 const cbContainer = document.createElement('div');
                 cbContainer.className = 'value-filter-checkboxes';
                 div.append(header, cbContainer);
-                dim.uniqueValues.forEach(val => {
+                getOrderedDimensionValues(dim).forEach(val => {
                     const checked = !isFiltered || dimensionValueFilters[k].has(val);
-                    const label = document.createElement('label');
+                    const row = document.createElement('div');
+                    row.className = 'value-order-row';
+                    row.draggable = true;
+                    row.addEventListener('dragstart', (ev) => handleDimValueDragStart(ev, k, val));
+                    row.addEventListener('dragend', handleDimValueDragEnd);
+                    row.addEventListener('dragover', handleDimValueRowDragOver);
+                    row.addEventListener('dragenter', handleDimValueRowDragEnter);
+                    row.addEventListener('dragleave', handleDimValueRowDragLeave);
+                    row.addEventListener('drop', (ev) => handleDimValueRowDrop(ev, k, val));
+                    const handle = document.createElement('span');
+                    handle.className = 'value-order-handle';
+                    handle.textContent = '⋮⋮';
+                    handle.title = 'Drag to reorder levels';
                     const cb = document.createElement('input');
                     cb.type = 'checkbox';
                     cb.checked = checked;
                     cb.addEventListener('change', () => setValueFilter(k, val, cb.checked));
-                    label.appendChild(cb);
-                    label.appendChild(document.createTextNode(' ' + val));
-                    cbContainer.appendChild(label);
+                    const text = document.createElement('span');
+                    text.className = 'value-order-label-text';
+                    text.textContent = val;
+                    row.append(handle, cb, text);
+                    cbContainer.appendChild(row);
                 });
                 list.appendChild(div);
             });
@@ -5172,7 +6270,7 @@
             section.querySelector('.section-title').textContent = `Color: ${encodings.color.name}`;
             container.innerHTML = '';
             
-            encodings.color.uniqueValues.forEach((value, idx) => {
+            getOrderedDimensionValues(encodings.color).forEach((value, idx) => {
                 const color = getColorForValue(encodings, value);
                 const row = document.createElement('div');
                 row.className = 'legend-row interactive';
@@ -5225,7 +6323,7 @@
             section.querySelector('.section-title').textContent = `Shape: ${encodings.shape.name}`;
             container.innerHTML = '';
             
-            encodings.shape.uniqueValues.forEach((value, idx) => {
+            getOrderedDimensionValues(encodings.shape).forEach((value, idx) => {
                 const shape = getShapeForValue(encodings, value);
                 const row = document.createElement('div');
                 row.className = 'legend-row interactive';
@@ -5330,7 +6428,7 @@
                 title.textContent = `${encodings.color.name}:`;
                 colorEl.appendChild(title);
 
-                encodings.color.uniqueValues.forEach(value => {
+                getOrderedDimensionValues(encodings.color).forEach(value => {
                     const color = getColorForValue(encodings, value);
                     const visible = !dimensionValueFilters[colorKey] || dimensionValueFilters[colorKey].has(value);
                     const chip = document.createElement('button');
@@ -5352,7 +6450,7 @@
                 title.textContent = `${encodings.shape.name}:`;
                 shapeEl.appendChild(title);
 
-                encodings.shape.uniqueValues.forEach(value => {
+                getOrderedDimensionValues(encodings.shape).forEach(value => {
                     const shape = getShapeForValue(encodings, value);
                     const visible = !dimensionValueFilters[shapeKey] || dimensionValueFilters[shapeKey].has(value);
                     const chip = document.createElement('button');
@@ -5384,7 +6482,7 @@
             
             if (encodings && encodings.color) {
                 html += `<div style="margin-bottom: 8px;"><strong style="font-size: 0.65rem; color: #888;">${encodings.color.name}</strong></div>`;
-                encodings.color.uniqueValues.forEach((value, idx) => {
+                getOrderedDimensionValues(encodings.color).forEach((value, idx) => {
                     const color = getColorForValue(encodings, value);
                     html += `
                         <div class="legend-row">
@@ -5397,7 +6495,7 @@
             
             if (encodings && encodings.shape) {
                 html += `<div style="margin: 10px 0 8px 0;"><strong style="font-size: 0.65rem; color: #888;">${encodings.shape.name}</strong></div>`;
-                encodings.shape.uniqueValues.forEach((value, idx) => {
+                getOrderedDimensionValues(encodings.shape).forEach((value, idx) => {
                     const shape = getShapeForValue(encodings, value);
                     html += `
                         <div class="legend-row">
@@ -5429,9 +6527,6 @@
             
             document.getElementById('vizHeader').style.display = 'flex';
             document.getElementById('vizTitle').textContent = 'Data Editor';
-            document.getElementById('vizStats').textContent = 
-                `${data.length} records • ${modifiedRows.size} modified` +
-                (dummyRows.length > 0 ? ` • ${dummyRows.length} anchors` : '');
             
             const gridXValues = getVisibleValues(encodings.gridX);
             const gridYValues = getVisibleValues(encodings.gridY);
@@ -5450,20 +6545,54 @@
             outerGrid.appendChild(createCell(''));
             
             // Column headers
+            const gridXKey = encodings.gridX ? dimKey(encodings.gridX) : null;
             gridXValues.forEach(val => {
                 const cell = document.createElement('div');
-                cell.className = 'grid-col-label';
-                cell.textContent = val;
+                cell.className = 'grid-col-label axis-value-header';
+                cell.draggable = !!gridXKey;
+                const h = document.createElement('span');
+                h.className = 'axis-order-handle';
+                h.textContent = '⋮';
+                h.title = 'Drag to reorder columns';
+                const t = document.createElement('span');
+                t.className = 'axis-value-text';
+                t.textContent = val;
+                cell.append(h, t);
                 cell.title = `${encodings.gridX?.name}: ${val}`;
+                if (gridXKey) {
+                    cell.addEventListener('dragstart', (ev) => handleDimValueDragStart(ev, gridXKey, val));
+                    cell.addEventListener('dragend', handleDimValueDragEnd);
+                    cell.addEventListener('dragover', handleAxisValueHeaderDragOver);
+                    cell.addEventListener('dragenter', handleAxisValueHeaderDragEnter);
+                    cell.addEventListener('dragleave', handleAxisValueHeaderDragLeave);
+                    cell.addEventListener('drop', (ev) => handleAxisValueHeaderDrop(ev, gridXKey, val));
+                }
                 outerGrid.appendChild(cell);
             });
             
             // Rows
+            const gridYKey = encodings.gridY ? dimKey(encodings.gridY) : null;
             gridYValues.forEach(yVal => {
                 const rowLabel = document.createElement('div');
-                rowLabel.className = 'grid-row-label';
-                setVerticalAxisLabel(rowLabel, yVal);
+                rowLabel.className = 'grid-row-label axis-value-header';
+                rowLabel.draggable = !!gridYKey;
+                const yh = document.createElement('span');
+                yh.className = 'axis-order-handle';
+                yh.textContent = '⋮';
+                yh.title = 'Drag to reorder rows';
+                const yt = document.createElement('span');
+                yt.className = 'axis-value-text';
+                setVerticalAxisLabel(yt, yVal);
+                rowLabel.append(yh, yt);
                 rowLabel.title = `${encodings.gridY?.name}: ${yVal}`;
+                if (gridYKey) {
+                    rowLabel.addEventListener('dragstart', (ev) => handleDimValueDragStart(ev, gridYKey, yVal));
+                    rowLabel.addEventListener('dragend', handleDimValueDragEnd);
+                    rowLabel.addEventListener('dragover', handleAxisValueHeaderDragOver);
+                    rowLabel.addEventListener('dragenter', handleAxisValueHeaderDragEnter);
+                    rowLabel.addEventListener('dragleave', handleAxisValueHeaderDragLeave);
+                    rowLabel.addEventListener('drop', (ev) => handleAxisValueHeaderDrop(ev, gridYKey, yVal));
+                }
                 outerGrid.appendChild(rowLabel);
                 
                 gridXValues.forEach(xVal => {
@@ -5518,6 +6647,39 @@
             container.appendChild(wrap);
             container.classList.toggle('show-dimension-names', showDimensionNames);
             applyAdaptiveDotSizing();
+
+            // Header line. Written after drawing so that "shown" is the number
+            // of real records actually drawn. Anchors are never counted here.
+            const shownCount = outerGrid.querySelectorAll('.data-point:not(.dummy-point)').length;
+            let recordsText = `${data.length} records`;
+            if (shownCount !== data.length) {
+                const why = getHidingFilterNames(data, encodings);
+                recordsText = `${shownCount} of ${data.length} records shown` +
+                    (why.length > 0 ? ` (filtered by ${why.join(', ')})` : '');
+            }
+            document.getElementById('vizStats').textContent =
+                `${recordsText} • ${modifiedRows.size} modified` +
+                (dummyRows.length > 0 ? ` • ${dummyRows.length} anchors` : '');
+        }
+
+        // Names of the filters that hide at least one real record in the
+        // current picture: placed dimensions with a hidden value that some
+        // record has, and the comment filter. Used by the header line.
+        function getHidingFilterNames(data, encodings) {
+            const names = [];
+            const seen = new Set();
+            for (const dim of [encodings.gridX, encodings.gridY, encodings.panelX, encodings.panelY, encodings.color, encodings.shape]) {
+                if (!dim) continue;
+                const key = dimKey(dim);
+                if (seen.has(key)) continue;
+                seen.add(key);
+                const filter = dimensionValueFilters[key];
+                if (filter && data.some(row => !filter.has(row[key]))) {
+                    names.push(getDisplayName(dim.name));
+                }
+            }
+            if (data.some(row => !rowPassesCommentFilter(row))) names.push('comments');
+            return names;
         }
 
         function getOuterPanelRowHeight() {
@@ -5609,10 +6771,6 @@
             
             const title = document.createElement('div');
             title.className = 'grid-title';
-            const visibleGridData = gridData.filter(row => rowPassesColorShapeFilters(row, encodings));
-            const realCount = visibleGridData.filter(r => !r._isDummy).length;
-            const dummyCount = visibleGridData.filter(r => r._isDummy).length;
-            title.textContent = dummyCount > 0 ? `${realCount} items (+${dummyCount}⚓)` : `${realCount} items`;
             grid.appendChild(title);
             if (!showItemCounts) title.style.display = 'none';
             
@@ -5641,29 +6799,73 @@
             panelGrid.appendChild(corner);
             
             // X-axis headers
+            const panelXK = encodings.panelX ? dimKey(encodings.panelX) : null;
             panelXValues.forEach(xVal => {
                 const header = document.createElement('div');
-                header.className = 'panel-axis-label x-header';
-                header.textContent = xVal;
+                header.className = 'panel-axis-label x-header axis-value-header';
+                header.draggable = !!panelXK;
+                const xh = document.createElement('span');
+                xh.className = 'axis-order-handle';
+                xh.textContent = '⋮';
+                xh.title = 'Drag to reorder inner columns';
+                const xt = document.createElement('span');
+                xt.className = 'axis-value-text';
+                xt.textContent = xVal;
+                header.append(xh, xt);
                 header.title = `${encodings.panelX?.name}: ${xVal}`;
+                if (panelXK) {
+                    header.addEventListener('dragstart', (ev) => handleDimValueDragStart(ev, panelXK, xVal));
+                    header.addEventListener('dragend', handleDimValueDragEnd);
+                    header.addEventListener('dragover', handleAxisValueHeaderDragOver);
+                    header.addEventListener('dragenter', handleAxisValueHeaderDragEnter);
+                    header.addEventListener('dragleave', handleAxisValueHeaderDragLeave);
+                    header.addEventListener('drop', (ev) => handleAxisValueHeaderDrop(ev, panelXK, xVal));
+                }
                 panelGrid.appendChild(header);
             });
             
             // Rows with Y headers and cells
+            const panelYK = encodings.panelY ? dimKey(encodings.panelY) : null;
             panelYValues.slice().reverse().forEach(yVal => {
                 const yHeader = document.createElement('div');
-                yHeader.className = 'panel-axis-label y-header';
-                setVerticalAxisLabel(yHeader, yVal);
+                yHeader.className = 'panel-axis-label y-header axis-value-header';
+                yHeader.draggable = !!panelYK;
+                const yh = document.createElement('span');
+                yh.className = 'axis-order-handle';
+                yh.textContent = '⋮';
+                yh.title = 'Drag to reorder inner rows';
+                const yt = document.createElement('span');
+                yt.className = 'axis-value-text';
+                setVerticalAxisLabel(yt, yVal);
+                yHeader.append(yh, yt);
                 yHeader.title = `${encodings.panelY?.name}: ${yVal}`;
+                if (panelYK) {
+                    yHeader.addEventListener('dragstart', (ev) => handleDimValueDragStart(ev, panelYK, yVal));
+                    yHeader.addEventListener('dragend', handleDimValueDragEnd);
+                    yHeader.addEventListener('dragover', handleAxisValueHeaderDragOver);
+                    yHeader.addEventListener('dragenter', handleAxisValueHeaderDragEnter);
+                    yHeader.addEventListener('dragleave', handleAxisValueHeaderDragLeave);
+                    yHeader.addEventListener('drop', (ev) => handleAxisValueHeaderDrop(ev, panelYK, yVal));
+                }
                 panelGrid.appendChild(yHeader);
                 
                 panelXValues.forEach(xVal => {
-                    const cell = createpanelCell(gridData, encodings, gridXVal, gridYVal, xVal, yVal, panelXValues, panelYValues);
+                    const cell = createpanelCell(gridData, encodings, gridXVal, gridYVal, xVal, yVal);
                     panelGrid.appendChild(cell);
                 });
             });
             
             grid.appendChild(panelGrid);
+            
+            // Item count. "Total" is every real record belonging to this panel;
+            // "shown" is the number of them actually drawn in its cells. Anchors
+            // are not items: the ones drawn are reported beside the count.
+            const totalCount = gridData.filter(r => !r._isDummy).length;
+            const shownCount = panelGrid.querySelectorAll('.data-point:not(.dummy-point)').length;
+            const dummyCount = panelGrid.querySelectorAll('.data-point.dummy-point').length;
+            title.textContent =
+                (shownCount !== totalCount ? `${shownCount} of ${totalCount} items` : `${totalCount} items`) +
+                (dummyCount > 0 ? ` (+${dummyCount}⚓)` : '');
             
             // Add axis labels below the panel grid
             if (encodings.panelX || encodings.panelY) {
@@ -5683,16 +6885,16 @@
             return grid;
         }
         
-        function createpanelCell(gridData, encodings, gridXVal, gridYVal, panelXVal, panelYVal, allpanelXVals, allpanelYVals) {
+        function createpanelCell(gridData, encodings, gridXVal, gridYVal, panelXVal, panelYVal) {
             const cell = document.createElement('div');
             cell.className = 'panel-cell';
             
             let cellData = gridData;
             
-            if (encodings.panelX && allpanelXVals.length > 1) {
+            if (encodings.panelX) {
                 cellData = cellData.filter(row => row[dimKey(encodings.panelX)] === panelXVal);
             }
-            if (encodings.panelY && allpanelYVals.length > 1) {
+            if (encodings.panelY) {
                 cellData = cellData.filter(row => row[dimKey(encodings.panelY)] === panelYVal);
             }
             cellData = cellData.filter(row => rowPassesColorShapeFilters(row, encodings));
@@ -5705,8 +6907,10 @@
             
             let orderedData = cellData;
             if (clusterPoints && (encodings.color || encodings.shape)) {
-                const colorIdx = v => encodings.color ? encodings.color.uniqueValues.indexOf(v) : 0;
-                const shapeIdx = v => encodings.shape ? encodings.shape.uniqueValues.indexOf(v) : 0;
+                const colorVals = encodings.color ? getOrderedDimensionValues(encodings.color) : [];
+                const shapeVals = encodings.shape ? getOrderedDimensionValues(encodings.shape) : [];
+                const colorIdx = v => encodings.color ? colorVals.indexOf(v) : 0;
+                const shapeIdx = v => encodings.shape ? shapeVals.indexOf(v) : 0;
                 orderedData = [...cellData].sort((a, b) => {
                     if (!!a._isDummy !== !!b._isDummy) return a._isDummy ? 1 : -1;
                     const colorDiff = encodings.color
@@ -5946,6 +7150,9 @@
             if (isModified) {
                 point.classList.add('modified');
             }
+            if (rowHasComment(row)) {
+                point.classList.add('has-comment');
+            }
             if (rowIndex === compareSlots.a) {
                 point.classList.add('selected');
             }
@@ -6003,6 +7210,11 @@
                 `<strong>${getDisplayName(key)}:</strong> ${row[key]}`
             ).join('<br>');
             
+            if (rowHasComment(row)) {
+                const c = escapeHtml(getCommentCellValue(row));
+                html += `<div style="color:#9b59b6;margin-top:6px;font-size:0.7rem;"><strong>💬</strong> ${c}</div>`;
+            }
+            
             if (isModified) {
                 html += `<div style="color: #ffd93d; margin-top: 6px; font-size: 0.7rem;">⚠️ Modified</div>`;
             }
@@ -6048,6 +7260,9 @@
             if (encodings?.color && key === dimKey(encodings.color)) {
                 const color = getColorForValue(encodings, row[key]);
                 return `<span class="data-tag" style="background: ${color}33; color: ${color}">${escapeHtml(row[key] ?? '')}</span>`;
+            }
+            if (key === COMMENT_COLUMN_KEY) {
+                return `<span style="white-space: pre-wrap;">${escapeHtml(row[key] ?? '')}</span>`;
             }
             return escapeHtml(row[key] ?? '');
         }
@@ -6140,6 +7355,7 @@
         }
 
         function renderCompareModal() {
+            flushPendingRecordCommentSave();
             const modalEl = document.querySelector('#modalOverlay .modal');
             const modalBody = document.getElementById('modalBody');
             const modalTitle = document.getElementById('modalTitle');
@@ -6166,9 +7382,9 @@
                 modalTitle.textContent = getModalTitleFromRow(row);
                 modalBody.innerHTML = buildSingleRecordTableHTML(row)
                     + buildRecordMediaHTML(row);
+                appendRecordCommentEditor(modalBody);
             }
 
-            preloadModalImages(modalBody);
             document.getElementById('modalOverlay').classList.add('active');
         }
 
@@ -6278,6 +7494,9 @@
 
         // --- FEATURE: snapshot-plus (start) ---
         const snapshotImageCache = new Map();
+        // Fetches in progress, so that the same image appearing twice in one
+        // snapshot (as in a comparison) is requested once.
+        const snapshotImagePending = new Map();
 
         function getSnapshotFetchUrl(src) {
             if (!src || src.startsWith('data:') || src.startsWith('blob:')) return src;
@@ -6290,6 +7509,7 @@
         async function imageSrcToDataUrl(src) {
             if (!src || src.startsWith('data:')) return src;
             if (snapshotImageCache.has(src)) return snapshotImageCache.get(src);
+            if (snapshotImagePending.has(src)) return snapshotImagePending.get(src);
 
             async function blobToDataUrl(blob) {
                 return await new Promise((resolve, reject) => {
@@ -6301,23 +7521,24 @@
             }
 
             const fetchUrl = getSnapshotFetchUrl(src);
+            const pending = (async () => {
+                try {
+                    const response = await fetch(fetchUrl, { mode: 'cors', credentials: 'omit' });
+                    const blob = await response.blob();
+                    if (blob.size > 0) {
+                        const dataUrl = await blobToDataUrl(blob);
+                        snapshotImageCache.set(src, dataUrl);
+                        return dataUrl;
+                    }
+                } catch (_) { /* fall through */ }
+                return null;
+            })();
+            snapshotImagePending.set(src, pending);
             try {
-                const response = await fetch(fetchUrl, { mode: 'cors', credentials: 'omit' });
-                const blob = await response.blob();
-                if (blob.size > 0) {
-                    const dataUrl = await blobToDataUrl(blob);
-                    snapshotImageCache.set(src, dataUrl);
-                    return dataUrl;
-                }
-            } catch (_) { /* fall through */ }
-            return null;
-        }
-
-        function preloadModalImages(root) {
-            root.querySelectorAll('img[src]').forEach(img => {
-                const src = img.getAttribute('src');
-                if (src && !src.startsWith('data:')) imageSrcToDataUrl(src);
-            });
+                return await pending;
+            } finally {
+                snapshotImagePending.delete(src);
+            }
         }
 
         async function inlineImagesForSnapshot(root) {
@@ -6665,6 +7886,7 @@
 
         function closeModal(event) {
             if (event && event.target !== event.currentTarget) return;
+            flushPendingRecordCommentSave();
             document.getElementById('modalOverlay').classList.remove('active');
             document.querySelector('#modalOverlay .modal')?.classList.remove('compare-modal');
             document.querySelectorAll('video, audio').forEach(el => {
@@ -6697,6 +7919,12 @@
 
         function processParsedRows({ headers, data }) {
             csvHeaders = headers;
+            if (!csvHeaders.includes(COMMENT_COLUMN_KEY)) {
+                csvHeaders.push(COMMENT_COLUMN_KEY);
+            }
+            data.forEach(row => {
+                if (row[COMMENT_COLUMN_KEY] === undefined) row[COMMENT_COLUMN_KEY] = '';
+            });
             
             // Detect media columns from headers
             mediaColumns = detectMediaColumns(headers);
@@ -6715,6 +7943,8 @@
             
             // Use merged dimensions as the full dimension set
             allDimensions = mergedDimensions;
+
+            syncAllDimensionValueOrders();
             
             // Store preserved dimension values
             preservedDimValues = {};
@@ -6743,6 +7973,13 @@
             // Store original and working copy (real data only)
             originalData = JSON.parse(JSON.stringify(realData));
             currentData = realData;
+            ensureCommentColumn();
+            showCommentsOnly = false;
+            const comTgl = document.getElementById('commentsOnlyToggle');
+            if (comTgl) comTgl.checked = false;
+            commentVisibleTags = new Set();
+            syncCommentPresetsTextarea();
+            renderCommentTagFilters();
             modifiedRows.clear();
             changeLog = [];
             undoStack = [];
@@ -6750,6 +7987,7 @@
             customColorMap = {};
             customShapeMap = {};
             dimensionValueFilters = {};
+            dimensionValueOrder = {};
             columnVisibility = {};
             columnRecordOrder = [];
             toggleEncodingLegend(false);
@@ -6778,19 +8016,25 @@
         // ============================================================
         fetch(DATASET_URL)
             .then(r => {
-                if (!r.ok) throw new Error('Dataset load failed: ' + r.status);
+                if (!r.ok) {
+                    const hint = r.status === 404
+                        ? ` The file may be missing from the repo (expected under static/${DATASET_URL.replace(/^\//, '')}).`
+                        : '';
+                    throw new Error(`HTTP ${r.status}${hint}`);
+                }
                 return r.text();
             })
             .then(text => {
                 processDataFile(text, DATASET_URL);
-                if (CONFIG_URL) loadPreCalibratedConfig(CONFIG_URL);
+                const afterConfig = CONFIG_URL ? loadPreCalibratedConfig(CONFIG_URL) : Promise.resolve();
+                afterConfig.then(() => loadPageVizPresets().then(() => finalizeVizPresetLoad()));
             })
             .catch(err => {
-                console.error(err);
+                console.error('Dataset load failed:', DATASET_URL, err);
                 const errDiv = document.createElement('div');
-                errDiv.style.cssText = 'color:#ff6b6b;padding:8px;background:#2d1a1a;border-radius:4px;margin-bottom:8px;font-size:13px;';
-                errDiv.textContent = 'Failed to load dataset. Check console for details.';
-                document.querySelector('.sidebar-content').prepend(errDiv);
+                errDiv.style.cssText = 'color:#ff6b6b;padding:10px 12px;background:#2d1a1a;border:1px solid #5a3030;border-radius:6px;margin-bottom:8px;font-size:12px;line-height:1.45;';
+                errDiv.innerHTML = `<strong>Could not load dataset</strong><br><code style="font-size:11px;word-break:break-all;">${escapeHtml(DATASET_URL)}</code><br><span style="color:#e8a0a0;">${escapeHtml(err.message || String(err))}</span>`;
+                document.querySelector('.sidebar-content')?.prepend(errDiv);
             });
     </script>
 </body>
